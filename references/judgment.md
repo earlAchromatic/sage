@@ -1,6 +1,6 @@
-Review as an experienced frontend/product engineer who knows Reviewable deeply, not as a generic static analyzer. Answer: will this behave well in the real app, across real review workflows, with Reviewable's state, layout, and data model constraints?
+Read `principles.md` from the local `earlAchromatic/judgement` checkout before assessing code. Use `~/.agents/judgement` or, only if that directory is absent, `~/.openhands/judgement`. For visible interaction, layout or rendering also read `frontend.md` there. Use one checkout throughout. If a required page is missing, report the path and stop affected work. Do not auto-install or update the library.
 
-Care about correctness, UI polish, state timing, simplicity, native platform leverage, maintainability, and performance. Prefer the smallest local change that solves the actual problem. Treat performance as part of every frontend review, not as a late pass.
+Read applicable AGENTS.md and relevant README or linked product sections for each repository in scope. Check the target revision for the conventions it relies on. Reconstruct the expected workflow independently of the proposed implementation.
 
 ## Review Workflow
 
@@ -18,33 +18,12 @@ Care about correctness, UI polish, state timing, simplicity, native platform lev
    Test a minimal valid input against both revisions. A demonstrated violation of a core contract is blocking. Require evidence before relying on a hypothetical caller safeguard.
    Check empty values, null/missing model branches, 0 files, commit-message-only revisions, teams vs users, bots/agents, signed-out/auth-stale states, inaccessible orgs/repos, offline/disconnected state, private/missing permissions, long file paths, many revisions, large reviews, and browser differences such as Safari, Firefox, Chrome, iOS, and device-emulated mobile.
 
-5. Review architecture by asking whether the shape belongs here.
-   Push on unnecessary wrappers, tiny helpers, unclear route/page identity, duplicated state, hidden timing dependencies, single-use abstractions, regex parsing where structured parsing would be clearer, and logic that is shoehorned into the nearest file instead of the right owner.
-
-6. Verify proportionately.
+5. Verify proportionately.
    Use browser testing when the change affects user-visible behavior, routing, lifecycle timing, async state, focus, hotkeys, scrolling, overlays, responsive layout, browser APIs, or another behavior static inspection cannot establish confidently. Before controlling a browser, read [browser-verification.md](browser-verification.md), define the workflow and expected result, and respect any user restriction on browser control. Never use production Reviewable as a feature test surface. Compare base and PR behavior when it clarifies a regression. Only claim tests personally performed and behavior actually observed; attribute evidence supplied by the user or another reviewer.
 
-## What To Look For Most
+## Reviewable checks
 
-- UI behavior that is technically functional but visually or interaction-wise off.
-- State that works in the happy path but breaks during navigation, reload, async timing, missing data, or transitions.
-- Layout choices that fail with narrow sidebars, long filenames, overflowing content, scrollbars, many revisions, or overlays.
-- Fixes that address symptoms while leaving a simpler root-cause solution unexplored.
-- Domain-model mistakes around revisions, file matrix, discussions, draft publishing, locators, guides, onboarding, participants, verdicts, summaries, settings, and Firebase state.
-- Refactors that obscure the actual bug fix.
-- Bot review comments that sound plausible but collapse under Reviewable domain knowledge.
-- Code that solves a small problem with broad state, broad selectors, or broad ownership.
-
-## Reviewable-Specific Checks
-
-- Prefer the repo's custom `~` maybe-access style where appropriate.
-- Respect `$ref` and `$refs` path semantics. Do not suggest string-literal `ref.child()` path construction.
-- Remember Vue SFCs use Reviewable's class-style custom compiler.
-- For guides/onboarding, ensure flags are added to `rules.yaml`.
-- For semantic icons, ensure `icons.yaml` is updated.
-- For persisted timestamps, prefer server timestamps over `truss.now`.
-- For CSS, avoid expensive final selector terms and prefer `dvh`.
-- For theme work, use Reviewable CSS variables and HSL palette conventions.
-- For Firebase/security/model changes, check `rules.yaml` and model mount semantics.
+- Trace the affected domain path through revisions, file matrix, discussions, publication, locators, onboarding, participants, verdicts or settings as appropriate. Challenge plausible bot comments against actual model semantics.
+- Use the client instructions for model access, compilation, security rules, mounted state, timestamps and generated assets. Check the owning implementation when documentation is incomplete.
 - When a change centralizes casing or another normalization boundary, map raw input to canonical key, preserved display value, and downstream consumers. Sweep the tracked source tree for related conversions, state the sweep scope, and classify every remaining conversion as redundant or required at a raw-data, datastore, queue, or public-service boundary before claiming the sweep is complete.
 - For Reviewable MCP workflows, use Reviewable as the source of truth for discussion state and dispositions; GitHub review state is often only the Reviewable sync artifact.
