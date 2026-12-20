@@ -1,6 +1,6 @@
 interface:
   display_name: "SAGE"
-  short_description: "Review, verify, and improve PR reviews"
+  short_description: "SAGE reviewer for individual Reviewable PRs and debriefs"
   default_prompt: "Use $sage to perform and verify a deep Reviewable-oriented code review, then debrief it and open a separate SAGE improvement PR for any qualified process gap."
 dependencies:
   tools:
