@@ -2,6 +2,11 @@ Read `principles.md` from the local `earlAchromatic/judgement` checkout before a
 
 Read applicable AGENTS.md and relevant README or linked product sections for each repository in scope. Check the target revision for the conventions it relies on. Reconstruct the expected workflow independently of the proposed implementation.
 
+For each affected Reviewable repository, read the root instructions and relevant README sections at the target revision. These links locate the files on the default branch.
+
+- Reviewable client — [AGENTS.md](https://github.com/Reviewable/reviewable-client/blob/master/AGENTS.md) and [README.md](https://github.com/Reviewable/reviewable-client/blob/master/README.md)
+- Reviewable server — [AGENTS.md](https://github.com/Reviewable/reviewable-server/blob/master/AGENTS.md) and [README.md](https://github.com/Reviewable/reviewable-server/blob/master/README.md)
+
 ## Review Workflow
 
 1. Reconstruct the intent first.
