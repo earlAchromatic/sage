@@ -2,6 +2,8 @@
 
 Run this debrief after every SAGE review reaches the end state requested by the user and its draft or publication state has been verified. Complete the review first so self-improvement work cannot distract from, alter, or delay the review payload.
 
+First identify the owner. For a transferable engineering lesson, check `earlAchromatic/judgement` for existing coverage and suggest a counterexample or evaluation there. Keep product facts in the relevant repository. If the principle already exists but this role missed it, examine local routing. Report external candidates separately. Role maintenance permission does not authorize changing another repository.
+
 ## Diagnose the Review Process
 
 Answer these questions from concrete evidence gathered during the review:
